@@ -51,10 +51,11 @@
   };
 
   const REMINDER_MESSAGES = [
-    "Let's focus together \uD83C\uDF38",
-    "You've got this \u2728",
-    'One more step \uD83D\uDCAA',
-    'Stay with your goal \u2764\uFE0F'
+    "📢 pdaiiiiiiii krloo bhaiiiiiii!",
+    "⚠️ pdaiiiiiiii krloo bhaiiiiiii! Shorts band kro!",
+    "Padhai kr lo bhai! 🎯",
+    "Focus kro bro, time waste mat kro! ⏰",
+    "Let's focus together 🌸"
   ];
   const CELEBRATE_MESSAGES = ['Mission complete! \uD83C\uDF89', 'Great focus today! \u2B50', 'Nailed it! \uD83C\uDF8A'];
 
@@ -674,11 +675,15 @@
     setMood(mood);
 
     if (mood === 'distracted') {
-      if (distractedSinceTs === null) distractedSinceTs = Date.now();
-      if (reminderShownFor !== distractedSinceTs && Date.now() - distractedSinceTs > 25000) {
+      if (distractedSinceTs === null) {
+        distractedSinceTs = Date.now();
+        triggerAction('wave', 2);
+        speak("📢 pdaiiiiiiii krloo bhaiiiiiii!", 5000);
+      }
+      if (reminderShownFor !== distractedSinceTs && Date.now() - distractedSinceTs > 15000) {
         reminderShownFor = distractedSinceTs;
         triggerAction('wave', 1.4);
-        speak(REMINDER_MESSAGES[Math.floor(Math.random() * REMINDER_MESSAGES.length)]);
+        speak(REMINDER_MESSAGES[Math.floor(Math.random() * REMINDER_MESSAGES.length)], 4500);
       }
     } else {
       distractedSinceTs = null;
