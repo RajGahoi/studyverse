@@ -925,7 +925,7 @@ body.cursor-ring-active * {
   border: 2px solid var(--accent-amber);
   background: rgba(232, 147, 63, 0.08);
   pointer-events: none;
-  z-index: 9999;
+  z-index: 2147483647;
   opacity: 0;
   transform: translate(-50%, -50%);
   transition: opacity 0.2s ease, width 0.15s ease, height 0.15s ease, background 0.15s ease, border-color 0.15s ease;
@@ -959,7 +959,7 @@ body.cursor-ring-active * {
   background: var(--accent-amber);
   opacity: 0.5;
   pointer-events: none;
-  z-index: 9998;
+  z-index: 2147483646;
   transform: translate(-50%, -50%) scale(1);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }

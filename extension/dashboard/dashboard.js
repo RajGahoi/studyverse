@@ -1030,7 +1030,7 @@ document.addEventListener('keydown', (e) => {
   let chosenCharacter = settings.companionCharacter || 'cat';
 
   const overlay = el('div', {
-    style: 'position:fixed; inset:0; z-index:999999; background:rgba(15,15,20,0.72); display:flex; align-items:center; justify-content:center; padding:20px;'
+    style: 'position:fixed; inset:0; z-index:9000; background:rgba(15,15,20,0.72); display:flex; align-items:center; justify-content:center; padding:20px;'
   }, []);
   const card = el('div', { class: 'panel panel-lavender', style: 'max-width:440px; width:100%; max-height:90vh; overflow-y:auto;' }, []);
   overlay.appendChild(card);
