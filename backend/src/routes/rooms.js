@@ -25,8 +25,24 @@ export function roomsRouter(db, presence) {
   r.shape = (roomId) => {
     const room = db.prepare('SELECT * FROM rooms WHERE id=?').get(roomId);
     if (!room) return null;
+    const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
     const members = db.prepare('SELECT m.role, m.joined_at, u.* FROM room_members m JOIN users u ON u.id=m.user_id WHERE m.room_id=? ORDER BY m.joined_at').all(roomId)
-      .map((m) => ({ userId: m.id, role: m.role, presence: presence.get(m.id), user: publicUser(m) }));
+      .map((m) => {
+        // Compute this member's total focused time this week (from focus logs)
+        const log = db.prepare('SELECT COALESCE(SUM(focused_ms),0) AS totalMs FROM focus_logs WHERE user_id=? AND day >= ?').get(m.id, since);
+        // Also check if they have a currently active running session right now
+        const activeSess = db.prepare("SELECT title, started_at, paused_at, accumulated_ms, status FROM study_sessions WHERE user_id=? AND status IN ('ACTIVE','PAUSED') LIMIT 1").get(m.id);
+        const liveSessionMs = activeSess ? (activeSess.accumulated_ms + (activeSess.status === 'ACTIVE' ? now() - (activeSess.paused_at || activeSess.started_at) : 0)) : 0;
+        const totalMinutes = Math.round(((log?.totalMs || 0) + liveSessionMs) / 60000);
+        return {
+          userId: m.id,
+          role: m.role,
+          presence: presence.get(m.id),
+          studyMinutes: totalMinutes,
+          activeSession: activeSess ? { title: activeSess.title, status: activeSess.status, minutes: Math.round(liveSessionMs / 60000) } : null,
+          user: publicUser(m)
+        };
+      });
     return { id: room.id, name: room.name, code: room.code, ownerId: room.owner_id, createdAt: room.created_at, members };
   };
 
