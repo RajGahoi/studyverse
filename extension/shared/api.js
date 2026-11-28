@@ -28,7 +28,7 @@ export class ApiError extends Error {
 
 async function getBaseUrl() {
   const settings = await storage.getSettings();
-  return (settings.backendApiUrl || 'http://localhost:4000').replace(/\/$/, '');
+  return (settings.backendApiUrl || 'https://studyverse-backend-d0f4.onrender.com').replace(/\/$/, '');
 }
 
 async function getSession() {

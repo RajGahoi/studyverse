@@ -30,14 +30,14 @@ async function authGate(ctx, onAuthed, why) {
   const email = el('input', { type: 'email', class: 'companion-chat-input', placeholder: 'Email', autocomplete: 'email' });
   const pass = el('input', { type: 'password', class: 'companion-chat-input', placeholder: 'Password (8+ characters)', autocomplete: 'current-password' });
   const name = el('input', { type: 'text', class: 'companion-chat-input', placeholder: 'Display name (for new accounts)' });
-  const url = el('input', { type: 'text', class: 'companion-chat-input', value: settings.backendApiUrl || 'http://localhost:4000' });
+  const url = el('input', { type: 'text', class: 'companion-chat-input', value: settings.backendApiUrl || 'https://studyverse-backend-d0f4.onrender.com' });
   const status = el('div', { class: 'config-hint' }, ['']);
 
   async function go(mode) {
     status.textContent = 'Working…';
     try {
       const fresh = await storage.getSettings();
-      fresh.backendApiUrl = url.value.trim().replace(/\/$/, '') || 'http://localhost:4000';
+      fresh.backendApiUrl = url.value.trim().replace(/\/$/, '') || 'https://studyverse-backend-d0f4.onrender.com';
       await storage.setSettings(fresh);
       if (mode === 'register') await api.register(email.value.trim(), pass.value, name.value.trim() || email.value.split('@')[0]);
       else await api.login(email.value.trim(), pass.value);

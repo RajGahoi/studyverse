@@ -246,7 +246,7 @@ async function renderTogetherView() {
     disconnectSocket();
     const token = await api.getAccessTokenForSocket();
     const settings = await storage.getSettings();
-    const socket = io(settings.backendApiUrl || 'http://localhost:4000', { auth: { token } });
+    const socket = io(settings.backendApiUrl || 'https://studyverse-backend-d0f4.onrender.com', { auth: { token } });
     state.socket = socket;
 
     socket.on('connect', () => socket.emit('room:join', { roomId }));
@@ -291,7 +291,7 @@ async function renderTogetherView() {
   // ---- auth panel (shown when not signed in to the backend) ------------
   function buildAuthPanel() {
     const urlInput = el('input', { type: 'text', class: 'companion-chat-input', value: '' });
-    storage.getSettings().then((s) => { urlInput.value = s.backendApiUrl || 'http://localhost:4000'; });
+    storage.getSettings().then((s) => { urlInput.value = s.backendApiUrl || 'https://studyverse-backend-d0f4.onrender.com'; });
     const emailInput = el('input', { type: 'email', class: 'companion-chat-input', placeholder: 'you@example.com' });
     const nameInput = el('input', { type: 'text', class: 'companion-chat-input', placeholder: 'Display name' });
     const passInput = el('input', { type: 'password', class: 'companion-chat-input', placeholder: 'Password (min 8 chars)' });
@@ -299,7 +299,7 @@ async function renderTogetherView() {
 
     async function saveUrl() {
       const fresh = await storage.getSettings();
-      fresh.backendApiUrl = urlInput.value.trim() || 'http://localhost:4000';
+      fresh.backendApiUrl = urlInput.value.trim() || 'https://studyverse-backend-d0f4.onrender.com';
       await storage.setSettings(fresh);
     }
 
@@ -622,7 +622,7 @@ async function renderBoardView() {
     disconnectSocket();
     const token = await api.getAccessTokenForSocket();
     const settings = await storage.getSettings();
-    const socket = io(settings.backendApiUrl || 'http://localhost:4000', { auth: { token } });
+    const socket = io(settings.backendApiUrl || 'https://studyverse-backend-d0f4.onrender.com', { auth: { token } });
     state.socket = socket;
 
     socket.on('connect', () => socket.emit('board:join', { boardId }));

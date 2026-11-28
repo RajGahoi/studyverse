@@ -120,7 +120,7 @@ export const DEFAULT_SETTINGS = {
   // Where the StudyVerse backend (Study Together + Study Board) lives.
   // Defaults to a local dev server since there's no hosted instance yet —
   // see shared/api.js. Change this in Settings once the backend is deployed.
-  backendApiUrl: 'http://localhost:4000',
+  backendApiUrl: 'https://studyverse-backend-d0f4.onrender.com',
   // 'desk' = 2D SVG companion sitting at a desk (content/companionDesk.js,
   // the default look). '3d' = the original procedural WebGL rig
   // (content/companionPet.js), kept as an option rather than removed.
