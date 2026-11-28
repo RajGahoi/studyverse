@@ -171,7 +171,19 @@
     if (host) return;
     host = document.createElement('div');
     host.id = 'studyverse-companion-desk-host';
-    Object.assign(host.style, { all: 'initial', position: 'fixed', zIndex: '2147483646', bottom: '18px', right: '18px' });
+    Object.assign(host.style, {
+      all: 'initial',
+      position: 'fixed',
+      zIndex: '2147483647',
+      bottom: '18px',
+      right: '18px',
+      width: 'auto',
+      height: 'auto',
+      display: 'block',
+      visibility: 'visible',
+      opacity: '1',
+      pointerEvents: 'auto'
+    });
     shadow = host.attachShadow({ mode: 'closed' });
 
     const style = document.createElement('style');
@@ -231,7 +243,7 @@
 
     shadow.appendChild(style);
     shadow.appendChild(wrap);
-    document.documentElement.appendChild(host);
+    (document.body || document.documentElement).appendChild(host);
 
     els = {
       stage: wrap,

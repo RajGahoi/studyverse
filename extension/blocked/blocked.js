@@ -5,6 +5,7 @@
 // without reloading this page's bundle), then runs whichever unlock
 
 import { applyAccentTheme } from '../shared/accentTheme.js';
+import { getCompanionEmoji } from '../shared/companion.js';
 applyAccentTheme();
 // challenge is configured before allowing a "Return to site" navigation.
 
@@ -211,7 +212,12 @@ async function render() {
   const challenge = blocking?.challenge || { type: 'none' };
   const strict = !!blocking?.strictMode;
 
-  card.appendChild(el('div', { class: 'blocked-icon' }, ['🛑']));
+  const settings = await new Promise((resolve) => {
+    chrome.storage.local.get('settings', (res) => resolve(res.settings || {}));
+  });
+  const companionEmoji = getCompanionEmoji(settings.companionCharacter || 'cat');
+
+  card.appendChild(el('div', { class: 'blocked-companion', style: 'font-size: 52px; margin-bottom: 8px; filter: drop-shadow(0 4px 12px rgba(226, 78, 134, 0.4)); animation: pulse-glow 2.4s ease-in-out infinite;' }, [companionEmoji]));
   card.appendChild(el('div', { class: 'blocked-title' }, ['Site Blocked']));
   card.appendChild(el('div', { class: 'blocked-domain' }, [domain || 'unknown site']));
   card.appendChild(el('div', { class: 'blocked-reason' }, [REASON_LABELS[reason] || 'This site is currently blocked by StudyVerse.']));
