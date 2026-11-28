@@ -1,0 +1,70 @@
+/* Focus Lab — timer, projects, stats, daily planner, rank. Uses the shared theme tokens. */
+.fl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.fl-grow { flex: 1 1 140px; min-width: 0; }
+.fl-center { text-align: center; }
+.fl-input { padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: var(--radius-md); background: var(--panel); color: var(--text-primary); font: inherit; min-height: 38px; }
+.fl-input:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 1px; }
+.fl-num { width: 90px; }
+.fl-notes { width: 100%; resize: vertical; margin: 8px 0; }
+.fl-color { width: 40px; height: 38px; padding: 2px; border: 1px solid var(--panel-border); border-radius: var(--radius-sm); background: var(--panel); }
+.fl-range { accent-color: var(--accent-cyan); width: 140px; }
+.fl-check { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; cursor: pointer; }
+.fl-check input { margin-top: 3px; }
+.fl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.fl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 16px; }
+.fl-warn { color: var(--rank-c); font-weight: 600; }
+.fl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.fl-tile-val { font-size: 1.6rem; font-weight: 700; margin: 4px 0; }
+
+/* progress bars */
+.fl-bar { height: 8px; border-radius: var(--radius-pill); background: var(--panel-border-soft); overflow: hidden; }
+.fl-bar-lg { height: 12px; margin: 12px 0; }
+.fl-bar-fill { height: 100%; border-radius: inherit; background: var(--accent-cyan); transition: width .4s ease; }
+
+/* timer stage */
+.fl-clock { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 700; text-align: center; letter-spacing: .02em; margin: 10px 0 4px; }
+.fl-stage { text-align: center; }
+.fl-stage .fl-actions { justify-content: center; }
+body.fl-dim .sidebar, body.fl-dim .nav-item:not(.is-active) { opacity: .25; transition: opacity .6s; }
+body.fl-dim .view-header { opacity: .4; }
+
+/* todos */
+.fl-todo { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--panel-border-soft); }
+.fl-todo.is-done .fl-grow { text-decoration: line-through; color: var(--text-dim); }
+
+/* projects */
+.fl-proj { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin: 4px 0; background: var(--panel-elevated); border-radius: var(--radius-sm); flex-wrap: wrap; }
+.fl-proj-name { background: none; border: 0; color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; padding: 2px 0; text-align: left; }
+.fl-proj-name:hover { text-decoration: underline; }
+.fl-detail { padding: 10px 12px 12px; margin: 0 0 8px; border: 1px dashed var(--panel-border); border-radius: var(--radius-sm); }
+.fl-sess { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--panel-border-soft); }
+.fl-sess-when { min-width: 120px; color: var(--text-secondary); }
+.fl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.fl-split { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.fl-split-bar { flex: 0 0 38%; }
+
+/* charts */
+.fl-chart { display: flex; align-items: flex-end; gap: 4px; height: 170px; margin: 10px 0 4px; }
+.fl-chart-sm { height: 90px; }
+.fl-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.fl-col-bar-wrap { position: relative; flex: 1; display: flex; align-items: flex-end; }
+.fl-col-bar { width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--accent-cyan); }
+.fl-col-avg { position: absolute; left: 50%; width: 8px; height: 8px; margin: 0 0 -4px -4px; border-radius: 50%; background: var(--accent-amber); }
+.fl-col-label { font-size: .65rem; text-align: center; color: var(--text-dim); height: 14px; overflow: hidden; white-space: nowrap; }
+
+/* 10-minute daily grid */
+.fl-grid-row { display: grid; grid-template-columns: 54px repeat(6, 1fr); gap: 3px; margin-bottom: 3px; align-items: center; max-width: 560px; }
+.fl-grid-head { font-size: .7rem; color: var(--text-dim); text-align: center; }
+.fl-grid-hour { font-size: .72rem; color: var(--text-dim); }
+.fl-cell { display: block; height: 18px; border-radius: 4px; background: var(--panel-elevated); border: 1px solid var(--panel-border-soft); }
+
+/* rank + achievements */
+.fl-rank-hero { display: flex; align-items: center; gap: 16px; }
+.fl-rank-emoji { font-size: 3.4rem; line-height: 1; }
+.fl-ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.fl-ach { padding: 12px; border: 1px solid var(--panel-border); border-radius: var(--radius-md); background: var(--panel); opacity: .7; }
+.fl-ach.is-earned { opacity: 1; border-color: var(--cat-productive); }
+.fl-ach-emoji { font-size: 1.8rem; }
+.fl-live { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) { .fl-bar-fill, body.fl-dim .sidebar, body.fl-dim .nav-item { transition: none; } }

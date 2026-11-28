@@ -1,0 +1,131 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--void);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+.blocked-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.blocked-card {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: var(--glow-magenta), 0 30px 70px rgba(15, 23, 42, 0.12);
+  text-align: center;
+  animation: view-fade-in 0.32s ease both;
+}
+
+.blocked-icon {
+  font-size: 44px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(226, 78, 134, 0.5));
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+.blocked-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 4px 0 6px;
+  background: linear-gradient(100deg, var(--text-primary) 20%, var(--cat-distracting) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blocked-domain {
+  font-family: var(--font-mono);
+  color: var(--cat-distracting);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.blocked-reason {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.blocked-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blocked-actions .btn {
+  width: 100%;
+}
+
+.challenge-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--panel-border-soft);
+  text-align: left;
+}
+
+.challenge-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.challenge-prompt {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent-cyan);
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid var(--panel-border-soft);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.challenge-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.challenge-progress {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.challenge-error {
+  color: var(--cat-distracting);
+  font-size: 12px;
+  margin-top: -2px;
+  margin-bottom: 8px;
+  min-height: 14px;
+}
+
+.strict-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--rank-c);
+}

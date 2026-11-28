@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "StudyVerse — Distraction Replay",
+  "version": "1.2.0",
+  "description": "Track focus missions across your browser tabs and replay exactly how your attention drifted, mission by mission.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "StudyVerse"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "tabs", "alarms", "notifications", "offscreen", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/floatingTimer.js", "content/companionPet.js", "content/companionDesk.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/three.module.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open StudyVerse"
+    },
+    "toggle-pause-mission": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Pause or resume the active mission"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

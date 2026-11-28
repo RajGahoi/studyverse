@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>StudyVerse — Dashboard</title>
+<link rel="stylesheet" href="../shared/theme.css" />
+<link rel="stylesheet" href="../shared/timeline.css" />
+<link rel="stylesheet" href="../shared/missionForm.css" />
+<link rel="stylesheet" href="dashboard.css" />
+<link rel="stylesheet" href="cloud.css" />
+<link rel="stylesheet" href="focuslab.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-icon" aria-hidden="true">🛰️</span>
+        <div>
+          <div class="sidebar-title">STUDYVERSE</div>
+          <div class="sidebar-subtitle eyebrow">Distraction Replay</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item" type="button" data-view="live"><span class="nav-item-icon">🏠</span> Home</button>
+        <button class="nav-item" type="button" data-view="timer"><span class="nav-item-icon">⏲️</span> Study Timer</button>
+        <button class="nav-item" type="button" data-view="projects"><span class="nav-item-icon">📁</span> Projects</button>
+        <button class="nav-item" type="button" data-view="studystats"><span class="nav-item-icon">📊</span> Study Stats</button>
+        <button class="nav-item" type="button" data-view="daily"><span class="nav-item-icon">🕙</span> Daily Planner</button>
+        <button class="nav-item" type="button" data-view="rank"><span class="nav-item-icon">🎖️</span> Rank</button>
+        <button class="nav-item" type="button" data-view="report"><span class="nav-item-icon">🛡️</span> Mission Report</button>
+        <button class="nav-item" type="button" data-view="analytics"><span class="nav-item-icon">📈</span> Weekly Analytics</button>
+        <button class="nav-item" type="button" data-view="config"><span class="nav-item-icon">⚙️</span> Classification</button>
+        <button class="nav-item" type="button" data-view="blocking"><span class="nav-item-icon">🛑</span> Blocking</button>
+        <button class="nav-item" type="button" data-view="progress"><span class="nav-item-icon">🏆</span> Progress</button>
+        <button class="nav-item" type="button" data-view="room"><span class="nav-item-icon">🛋️</span> Study Room</button>
+        <button class="nav-item" type="button" data-view="together"><span class="nav-item-icon">🧑‍🤝‍🧑</span> Study Together</button>
+        <button class="nav-item" type="button" data-view="board"><span class="nav-item-icon">🖍️</span> Study Board</button>
+        <button class="nav-item" type="button" data-view="insights"><span class="nav-item-icon">🗓️</span> Insights</button>
+        <button class="nav-item" type="button" data-view="student"><span class="nav-item-icon">🎓</span> Student</button>
+        <button class="nav-item" type="button" data-view="ai"><span class="nav-item-icon">🧠</span> AI Insights</button>
+        <button class="nav-item" type="button" data-view="habits"><span class="nav-item-icon">🔁</span> Habits</button>
+        <button class="nav-item" type="button" data-view="goals"><span class="nav-item-icon">📝</span> Goals</button>
+        <button class="nav-item" type="button" data-view="flashcards"><span class="nav-item-icon">🃏</span> Flashcards</button>
+        <button class="nav-item" type="button" data-view="planner"><span class="nav-item-icon">🗺️</span> Planner</button>
+        <button class="nav-item" type="button" data-view="leaderboard"><span class="nav-item-icon">🏅</span> Leaderboard</button>
+        <button class="nav-item" type="button" data-view="cloud"><span class="nav-item-icon">☁️</span> Cloud</button>
+        <button class="nav-item" type="button" data-view="contact"><span class="nav-item-icon">💌</span> Contact</button>
+      </nav>
+
+      <div class="sidebar-status" id="sidebar-status"><!-- populated by dashboard.js --></div>
+      <div class="sidebar-companion" id="sidebar-companion"><!-- populated by dashboard.js --></div>
+      <div class="sidebar-mini-timer" id="sidebar-mini-timer"><!-- populated by dashboard.js --></div>
+    </aside>
+
+    <main class="content" id="content-root">
+      <!-- populated by dashboard.js -->
+    </main>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
